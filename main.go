@@ -21,7 +21,7 @@ func main() {
 			fmt.Println("Error: Please specify a file path using -file=[path]")
 			os.Exit(1)
 		}
-		log.Printf("🏎️  Initializing LanDrop Sender for: %s\n", *filePath)
+		log.Printf("Initializing LanDrop Sender for: %s\n", *filePath)
 
 		stopChan := make(chan bool)
 		go core.BroadcastPresence(stopChan)
@@ -42,22 +42,22 @@ func main() {
 		listener.Close() 
 		stopChan <- true 
 
-		log.Printf("🎯 TARGET MATCHED! Found receiver at: %s\n", receiverIP)
+		log.Printf("TARGET MATCHED! Found receiver at: %s\n", receiverIP)
 
 		numStreams := 4
 		core.StartSender(receiverIP, *filePath, numStreams)
 
 	} else if *mode == "receive" {
-		log.Println("📥 Initializing LanDrop Receiver.")
+		log.Println("Initializing LanDrop Receiver.")
 
 		senderIP := core.ListenToSender()
 		if senderIP == "" {
-			log.Fatal("❌ Discovery failed: Peer handshake dropped.")
+			log.Fatal("Discovery failed: Peer handshake dropped.")
 		}
 
 		time.Sleep(500 * time.Millisecond)
 
-		log.Println("🔗 Handshaking back to sender to register location...")
+		log.Println("Handshaking back to sender to register location...")
 		backConn, err := net.Dial("tcp", senderIP+":8080")
 		if err != nil {
 			log.Fatal("Failed to reply back to sender:", err)
@@ -65,7 +65,7 @@ func main() {
 		backConn.Close()
 
 		numStreams := 4
-		log.Printf("🚀 Handshake complete! Opening dynamic receiver engines...")
+		log.Printf("Handshake complete! Opening dynamic receiver engines...")
 		
 		// Scaled dynamically! No hardcoded size argument needed anymore.
 		core.StartReceiver(numStreams) 
